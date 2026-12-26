@@ -2,6 +2,9 @@
 
 以 TypeScript 與官方 `@modelcontextprotocol/sdk` 建立的遠端 **Streamable HTTP MCP Server**，提供查詢主流 LLM 每百萬 token 價格的工具。
 
+- **線上公開端點**：`https://mcp.jeinn.co/mcp`
+- **健康檢查**：`https://mcp.jeinn.co/health`
+
 ## 功能
 
 - **標準端點**：`POST /mcp`（無狀態 Streamable HTTP，不使用已棄用的舊版雙端點 HTTP+SSE）
@@ -26,7 +29,7 @@ npm run dev
 npm run client
 
 # 指定遠端 URL 與查詢模型
-npx tsx src/client.ts https://mcp.example.com/mcp "GPT-6.2 Sol"
+npx tsx src/client.ts https://mcp.jeinn.co/mcp "GPT-6.2 Sol"
 ```
 
 ## 部署方式（Docker + Nginx + GitHub Actions）
@@ -105,14 +108,14 @@ server {
 
 ## 在 AI 工具設定連線
 
-將下方 URL 換成你的實際端點（本機 `http://localhost:3200/mcp` 或遠端 `https://mcp.example.com/mcp`）。
+可直接連公開端點 `https://mcp.jeinn.co/mcp`（或改成本機 `http://localhost:3200/mcp`）。
 
 ### Claude Code
 
 使用 CLI 新增：
 
 ```bash
-claude mcp add --transport http price-server https://mcp.example.com/mcp
+claude mcp add --transport http price-server https://mcp.jeinn.co/mcp
 ```
 
 或在專案 `.mcp.json` / `~/.claude.json` 設定：
@@ -122,7 +125,7 @@ claude mcp add --transport http price-server https://mcp.example.com/mcp
   "mcpServers": {
     "price-server": {
       "type": "http",
-      "url": "https://mcp.example.com/mcp"
+      "url": "https://mcp.jeinn.co/mcp"
     }
   }
 }
@@ -134,7 +137,7 @@ claude mcp add --transport http price-server https://mcp.example.com/mcp
 
 ```toml
 [mcp_servers.price-server]
-url = "https://mcp.example.com/mcp"
+url = "https://mcp.jeinn.co/mcp"
 ```
 
 ### Antigravity
@@ -145,7 +148,7 @@ url = "https://mcp.example.com/mcp"
 {
   "mcpServers": {
     "price-server": {
-      "serverUrl": "https://mcp.example.com/mcp"
+      "serverUrl": "https://mcp.jeinn.co/mcp"
     }
   }
 }
