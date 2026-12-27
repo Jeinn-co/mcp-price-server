@@ -157,3 +157,8 @@ url = "https://mcp.jeinn.co/mcp"
 ## 擴充價目表來源
 
 `src/prices.ts` 的 `PriceCatalog` 結構對齊 `ai-model-compare` 的 `public/data/prices.json`。後續要改為動態讀取遠端或本機 `prices.json` 時，只需修改 `src/prices.ts` 的 `getPriceCatalog()`，不需更動 `src/server.ts`。
+
+## 安全與權限注意事項
+
+- 目前公開端點 `https://mcp.jeinn.co/mcp` 未設身份驗證，僅提供唯讀、靜態價目表查詢，適合作為學習與面試展示用途。
+- 後續若新增寫入類工具、存取私有資料，或改為呼叫外部付費 API，務必先補上 **OAuth / Bearer Token 授權驗證**，並在 Nginx 層加上 **rate limit（速率限制）**。
